@@ -1,0 +1,6 @@
+#!/bin/bash
+DIR="$(dirname "$(realpath "$0")")"
+
+# Opens a new terminal, displays running VPN, runs even if terminal closed
+gnome-terminal -- bash -c "echo VPN connected; nohup python3 \"$DIR/data/code/Free_VPN.py\" >/dev/null 2>&1 & disown; exec bash"
+
